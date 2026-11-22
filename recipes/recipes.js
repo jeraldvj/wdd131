@@ -275,17 +275,14 @@ const recipes = [
     }
 ];
 
-// Select the HTML elements
 const recipeContainer = document.querySelector("#recipe-container");
 const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search-input");
 
-// Generate HTML for recipe tags
 function tagTemplate(tags) {
     return tags.map((tag) => `<span>${tag}</span>`).join(" ");
 }
 
-// Generate HTML for recipe rating
 function ratingTemplate(rating) {
     let html = `
         <div class="rating"
@@ -308,7 +305,6 @@ function ratingTemplate(rating) {
     return html;
 }
 
-// Generate HTML for a complete recipe card
 function recipeTemplate(recipe) {
     return `
         <article class="recipe-card">
@@ -337,20 +333,17 @@ function recipeTemplate(recipe) {
     `;
 }
 
-// Render a recipe in the container
 function renderRecipe(recipe) {
     const html = recipeTemplate(recipe);
     recipeContainer.innerHTML += html;
 }
 
-// Display a random recipe when the page loads
 function init() {
     const randomNum = Math.floor(Math.random() * recipes.length);
 
     renderRecipe(recipes[randomNum]);
 }
 
-// Search and filter recipes
 function search(event) {
     event.preventDefault();
 
@@ -366,15 +359,12 @@ function search(event) {
         );
     });
 
-    // Sort matching recipes alphabetically by name
     const sortedRecipes = filteredRecipes.sort(function(a, b) {
         return a.name.localeCompare(b.name);
     });
 
-    // Clear the previous results
     recipeContainer.innerHTML = "";
 
-    // Display a message if no recipes match
     if (sortedRecipes.length === 0) {
         recipeContainer.innerHTML = `
             <p class="no-results">
@@ -384,14 +374,11 @@ function search(event) {
         return;
     }
 
-    // Display all matching recipes
     sortedRecipes.forEach(function(recipe) {
         renderRecipe(recipe);
     });
 }
 
-// Listen for the search form submission
 searchForm.addEventListener("submit", search);
 
-// Initialize the page
 init();

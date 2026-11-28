@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="STOCK EASY project plan, an inventory management system for mobile phone stores.">
+    <meta name="author" content="Jerald Vásquez Jiménez">
+
+    <title>STOCK EASY | Project Plan</title>
+
+    <link rel="stylesheet" href="styles/site-plan.css">
+</head>
+
+<body>
+
+    <header>
+        <img
+            src="images/logo.png"
+            alt="STOCK EASY logo"
+            class="header-logo">
+
+        <div class="header-info">
+            <h1>STOCK EASY</h1>
+            <h2>Project Plan</h2>
+            <p>Jerald Vásquez Jiménez | WDD 131</p>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- OVERVIEW -->
+
+        <section>
+            <h2>Overview</h2>
+
+            <h3>Purpose</h3>
+
+            <p>
+                STOCK EASY is a web-based inventory management system designed
+                for small mobile phone stores. Its purpose is to help store owners
+                organize smartphones, tablets, and accessories in one place.
+                Users will be able to register products, update quantities,
+                search for items, and monitor stock levels. The system will make
+                inventory management easier, faster, and more organized.
+            </p>
+
+            <h3>Audience</h3>
+
+            <p>
+                The target audience is small mobile phone store owners and
+                employees who need a simple way to manage their inventory.
+                These users sell smartphones, tablets, phone cases, screen
+                protectors, headphones, chargers, cables, and other accessories.
+                They need a clear and easy-to-use system to check product
+                information and identify items that need to be restocked.
+            </p>
+
+            <h3>Dynamic Elements</h3>
+
+            <p>
+                JavaScript will provide the interactive functionality of
+                STOCK EASY.
+            </p>
+
+            <ul>
+                <li>Display products dynamically using an array of product objects and forEach().</li>
+                <li>Add new products through a form.</li>
+                <li>Edit and delete existing products.</li>
+                <li>Search for products by name or brand using filter().</li>
+                <li>Filter products by category.</li>
+                <li>Calculate inventory statistics using reduce().</li>
+                <li>Display stock status using conditional statements: In Stock, Low Stock, and Out of Stock.</li>
+                <li>Update the dashboard whenever product information changes.</li>
+                <li>Validate form fields and display appropriate messages.</li>
+            </ul>
+        </section>
+
+        <hr>
+
+        <!-- BRANDING -->
+
+        <section>
+            <h2>Branding</h2>
+
+            <h3>Website Logo</h3>
+
+            <p>
+                The STOCK EASY logo represents a modern and organized
+                inventory management system. Its geometric symbol represents
+                organization and movement, while its navy and orange colors
+                communicate professionalism, technology, and simplicity.
+            </p>
+
+            <div class="logo-container">
+                <img
+                    src="images/logo.png"
+                    alt="STOCK EASY brand logo"
+                    class="site-logo">
+            </div>
+        </section>
+
+        <hr>
+
+        <!-- STYLE GUIDE -->
+
+        <section>
+            <h2>Style Guide</h2>
+
+            <h3>Color Palette</h3>
+
+            <p>
+                The color palette combines deep navy, technological orange,
+                light gray, and graphite. These colors create a modern,
+                professional, and easy-to-read interface.
+            </p>
+
+            <p>
+                Palette URL:
+                <a
+                    href="https://coolors.co/172b4d-f28c28-f4f6f9-263238"
+                    target="_blank"
+                    rel="noopener">
+                    View STOCK EASY Color Palette
+                </a>
+            </p>
+
+            <table class="colors">
+                <thead>
+                    <tr>
+                        <th>Primary</th>
+                        <th>Secondary</th>
+                        <th>Accent 1</th>
+                        <th>Accent 2</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td class="primary">#172B4D</td>
+                        <td class="secondary">#F28C28</td>
+                        <td class="accent1">#F4F6F9</td>
+                        <td class="accent2">#263238</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Typography</h3>
+
+            <h4>Heading Font: Poppins</h4>
+
+            <p class="heading-font">
+                STOCK EASY - Inventory Management
+            </p>
+
+            <h4>Paragraph Font: Roboto</h4>
+
+            <p class="paragraph-font">
+                Manage your mobile store inventory easily and efficiently.
+                Keep your products organized and monitor stock levels.
+            </p>
+
+            <h3>Normal Paragraph Example</h3>
+
+            <p>
+                STOCK EASY helps mobile phone stores organize their products,
+                monitor available quantities, and identify products that
+                need to be restocked.
+            </p>
+
+            <h3>Colored Paragraph Example</h3>
+
+            <p class="colored">
+                Keep your inventory under control with STOCK EASY.
+            </p>
+        </section>
+
+        <hr>
+
+        <!-- PSEUDOCODE -->
+
+        <section>
+            <h2>Pseudocode for the Project</h2>
+
+            <p>
+                The following pseudocode describes the main operations
+                and interactions that will be implemented using JavaScript.
+            </p>
+
+            <pre>
+START APPLICATION
+
+1. Create an array of product objects.
+2. Load the product inventory.
+3. Display the dashboard.
+4. Calculate inventory statistics:
+   - Total number of products.
+   - Total available stock.
+   - Products with low stock.
+   - Total inventory value.
+5. Display all products using forEach().
+6. When the user submits the product form:
+   - Read the entered information.
+   - Validate the required fields.
+   - Create a new product object.
+   - Add the object to the products array.
+   - Update the product list and dashboard.
+7. When the user searches:
+   - Read the search input.
+   - Filter products by name or brand.
+   - Display matching results.
+8. When the user selects a category:
+   - Filter products by category.
+   - Update the displayed product list.
+9. When the user edits a product:
+   - Find the selected product.
+   - Update its information.
+   - Refresh the inventory.
+10. When the user deletes a product:
+    - Ask for confirmation.
+    - Remove the selected product.
+    - Refresh the inventory.
+11. Check stock levels:
+    - If stock is zero, display "Out of Stock".
+    - If stock is below the minimum, display "Low Stock".
+    - Otherwise, display "In Stock".
+12. Update all inventory statistics.
+
+END APPLICATION
+            </pre>
+        </section>
+
+        <hr>
+
+        <!-- WIREFRAMES -->
+
+        <section>
+            <h2>Wireframes</h2>
+
+            <p>
+                The following wireframes represent the planned layout
+                of the two main pages of STOCK EASY. They show the
+                main interface elements and organization of each page.
+            </p>
+
+            <h3>1. Dashboard - Home Page</h3>
+
+            <p>
+                The dashboard will display the navigation menu, inventory
+                statistics, and a summary of recently registered products.
+            </p>
+
+            <div class="wireframe">
+
+                <div class="wf-header">
+                    STOCK EASY
+                </div>
+
+                <div class="wf-layout">
+
+                    <aside class="wf-sidebar">
+                        <strong>Navigation</strong>
+                        <p>Dashboard</p>
+                        <p>Products</p>
+                    </aside>
+
+                    <div class="wf-content">
+
+                        <h4>Welcome to STOCK EASY</h4>
+
+                        <div class="wf-cards">
+                            <div>
+                                <strong>Total Products</strong>
+                                <span>120</span>
+                            </div>
+
+                            <div>
+                                <strong>Available Stock</strong>
+                                <span>85</span>
+                            </div>
+
+                            <div>
+                                <strong>Low Stock</strong>
+                                <span>8</span>
+                            </div>
+
+                            <div>
+                                <strong>Inventory Value</strong>
+                                <span>$ 0</span>
+                            </div>
+                        </div>
+
+                        <div class="wf-table">
+                            <strong>Recent Products</strong>
+                            <p>Product | Category | Price | Stock</p>
+                            <p>Redmi Note 17 | Smartphone | $ 208 | 10</p>
+                            <p>Wireless Earbuds | Audio | $ 70 | 5</p>
+                            <p>Phone Case | Accessories | $ 5 | 15</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <h3>2. Products Page</h3>
+
+            <p>
+                The products page will allow users to register, search,
+                filter, edit, and delete inventory items.
+            </p>
+
+            <div class="wireframe">
+
+                <div class="wf-header">
+                    STOCK EASY
+                </div>
+
+                <div class="wf-layout">
+
+                    <aside class="wf-sidebar">
+                        <strong>Navigation</strong>
+                        <p>Dashboard</p>
+                        <p>Products</p>
+                    </aside>
+
+                    <div class="wf-content">
+
+                        <h4>Products</h4>
+
+                        <div class="wf-toolbar">
+                            <p>Search Products</p>
+                            <p>Category Filter</p>
+                            <p>+ Add Product</p>
+                        </div>
+
+                        <div class="wf-table">
+                            <strong>Product Inventory</strong>
+                            <p>Product | Brand | Price | Stock | Status | Actions</p>
+                            <p>Redmi Note 17 | Xiaomi | $ 208 | 10 | In Stock | Edit / Delete</p>
+                            <p>Galaxy A57 | Samsung | $ 468 | 3 | Low Stock | Edit / Delete</p>
+                            <p>Wireless Earbuds | Redmi | $ 70 | 0 | Out of Stock | Edit / Delete</p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>STOCK EASY | WDD 131 Project Plan</p>
+        <p>Organize. Control. Grow.</p>
+    </footer>
+
+</body>
+</html>

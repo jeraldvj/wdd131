@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manage your store inventory with STOCK EASY.">
+    <title>STOCK EASY | Products</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/main.js" defer></script>
+</head>
+<body data-page="products">
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="STOCK EASY Logo">
+                <span>STOCK EASY</span>
+            </a>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="index.html" class="nav-link">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="products.html" class="nav-link active">
+                    <span>▣</span> Products
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Inventory Management</p>
+                <small>STOCK EASY © 2026</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">INVENTORY</p>
+                    <h1>Products</h1>
+                    <p class="page-description">
+                        Register, search and manage your store products.
+                    </p>
+                </div>
+
+                <button type="button" id="show-form-button"
+                    class="button button-primary">
+                    + Add Product
+                </button>
+            </header>
+
+            <!-- PRODUCT FORM -->
+            <section id="product-form-section"
+                class="content-card form-card" hidden>
+
+                <div class="section-heading">
+                    <div>
+                        <h2 id="form-title">Add New Product</h2>
+                        <p>Enter the information for your product.</p>
+                    </div>
+
+                    <button type="button" id="close-form-button"
+                        class="close-button" aria-label="Close form">×</button>
+                </div>
+
+                <form id="product-form">
+                    <input type="hidden" id="product-id">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="product-name">Product Name / Model *</label>
+                            <input type="text" id="product-name" required
+                                placeholder="Example: Redmi Note 17">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-brand">Brand *</label>
+                            <input type="text" id="product-brand" required
+                                list="brand-suggestions"
+                                placeholder="Enter or select a brand">
+                            <datalist id="brand-suggestions"></datalist>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-category">Category *</label>
+                            <select id="product-category" required>
+                                <option value="">Select a category</option>
+                                <option value="Smartphone">Smartphone</option>
+                                <option value="Tablet">Tablet</option>
+                                <option value="Audio">Audio</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Wearables">Wearables</option>
+                                <option value="Chargers & Cables">Chargers & Cables</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- MULTIPLE IMEIs -->
+                        <div class="form-group full-width" id="imei-group" hidden>
+                            <label>Smartphone IMEIs *</label>
+
+                            <div id="imei-list"></div>
+
+                            <button type="button" id="add-imei-button"
+                                class="button button-secondary imei-add-button">
+                                + Add IMEI
+                            </button>
+
+                            <small>
+                                Register one 15-digit IMEI for each smartphone.
+                                Each IMEI must be unique.
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-color">Color</label>
+                            <input type="text" id="product-color"
+                                placeholder="Example: Midnight Black">
+                        </div>
+
+                        <div class="form-group" id="ram-group">
+                            <label for="product-ram">RAM</label>
+                            <select id="product-ram">
+                                <option value="">Select RAM</option>
+                                <option value="2 GB">2 GB</option>
+                                <option value="3 GB">3 GB</option>
+                                <option value="4 GB">4 GB</option>
+                                <option value="6 GB">6 GB</option>
+                                <option value="8 GB">8 GB</option>
+                                <option value="12 GB">12 GB</option>
+                                <option value="16 GB">16 GB</option>
+                                <option value="24 GB">24 GB</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="storage-group">
+                            <label for="product-storage">Storage</label>
+                            <select id="product-storage">
+                                <option value="">Select storage</option>
+                                <option value="16 GB">16 GB</option>
+                                <option value="32 GB">32 GB</option>
+                                <option value="64 GB">64 GB</option>
+                                <option value="128 GB">128 GB</option>
+                                <option value="256 GB">256 GB</option>
+                                <option value="512 GB">512 GB</option>
+                                <option value="1 TB">1 TB</option>
+                                <option value="2 TB">2 TB</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-price">Unit Price (USD) *</label>
+                            <input type="number" id="product-price"
+                                min="0.01" step="0.01" required
+                                placeholder="Example: 299.99">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-stock">Stock Quantity *</label>
+                            <input type="number" id="product-stock"
+                                min="0" step="1" required
+                                placeholder="Example: 10">
+                            <small id="stock-help">
+                                Enter the number of units available.
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="product-minimum">Minimum Stock *</label>
+                            <input type="number" id="product-minimum"
+                                min="0" step="1" required value="5">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="product-image">Product Photo</label>
+                            <input type="file" id="product-image" accept="image/*">
+                            <small>
+                                Select an image from your device.
+                                It will be optimized before saving.
+                            </small>
+
+                            <div class="image-preview-container">
+                                <img id="image-preview"
+                                    alt="Product image preview" hidden>
+                                <p id="image-placeholder">
+                                    Your selected product photo will appear here.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p id="form-message" class="form-message"
+                        role="alert" aria-live="polite"></p>
+
+                    <div class="form-actions">
+                        <button type="button" id="cancel-form-button"
+                            class="button button-secondary">Cancel</button>
+
+                        <button type="submit" id="save-product-button"
+                            class="button button-primary">Save Product</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- INVENTORY AND FILTERS -->
+            <section class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Product Inventory</h2>
+                        <p>Search and filter your registered products.</p>
+                    </div>
+                    <span id="result-count" class="result-count">0 products</span>
+                </div>
+
+                <div class="filters-grid">
+                    <div class="form-group search-group">
+                        <label for="search-products">Search Products</label>
+                        <input type="search" id="search-products"
+                            placeholder="Search by name, model, brand or IMEI...">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category-filter">Filter by Category</label>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="brand-filter">Filter by Brand</label>
+                        <select id="brand-filter">
+                            <option value="">All Brands</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Brand</th>
+                                <th>Category</th>
+                                <th>IMEIs</th>
+                                <th>Unit Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="products-list">
+                            <tr>
+                                <td colspan="8" class="empty-state">
+                                    No products registered yet.
+                                    Click "Add Product" to get started.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

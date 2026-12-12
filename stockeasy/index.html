@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="STOCK EASY - Simple inventory management for mobile phone and accessory stores.">
+    <title>STOCK EASY | Dashboard</title>
+    <link rel="stylesheet" href="styles/style.css">
+    <script src="scripts/main.js" defer></script>
+</head>
+<body data-page="dashboard">
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <a href="index.html" class="brand">
+                <img src="images/logo.png" alt="STOCK EASY Logo">
+                <span>STOCK EASY</span>
+            </a>
+
+            <nav class="navigation" aria-label="Main navigation">
+                <a href="index.html" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="products.html" class="nav-link">
+                    <span>▣</span> Products
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Inventory Management</p>
+                <small>STOCK EASY © 2026</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h1>Dashboard</h1>
+                    <p class="page-description">
+                        Welcome to STOCK EASY. Here you can check your inventory status.
+                    </p>
+                </div>
+
+                <a href="products.html" class="button button-primary">
+                    + Add Product
+                </a>
+            </header>
+
+            <section class="stats-grid" aria-label="Inventory statistics">
+                <article class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <p>Total Products</p>
+                    <h2 id="total-products">0</h2>
+                    <small>Registered products</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon green">✓</div>
+                    <p>Available Units</p>
+                    <h2 id="available-stock">0</h2>
+                    <small>Total inventory units</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">!</div>
+                    <p>Low Stock</p>
+                    <h2 id="low-stock">0</h2>
+                    <small>Products that need restocking</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">$</div>
+                    <p>Inventory Value</p>
+                    <h2 id="inventory-value">$0.00</h2>
+                    <small>Estimated inventory value</small>
+                </article>
+            </section>
+
+            <section class="content-card">
+                <div class="section-heading">
+                    <div>
+                        <h2>Recent Products</h2>
+                        <p>Recently added products in your inventory.</p>
+                    </div>
+                    <a href="products.html" class="text-link">View All →</a>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Brand</th>
+                                <th>Category</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-products">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    No products registered yet.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

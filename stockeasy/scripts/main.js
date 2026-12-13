@@ -1,3 +1,4 @@
+
 const STORAGE_KEY = "stockEasyProducts_v3";
 
 let products = [];
@@ -52,6 +53,71 @@ function saveProducts() {
         console.error("Error saving inventory:", error);
         return false;
     }
+}
+
+// ----------------------------------
+// DEMO PRODUCTS
+// ----------------------------------
+
+function loadDemoProducts() {
+    // Do not add demo products if the inventory already has products.
+    if (products.length > 0) return;
+
+    products = [
+        {
+            id: "demo-smartphone-001",
+            name: "Redmi Note 17",
+            brand: "Xiaomi",
+            category: "Smartphone",
+            imeis: [
+                "869123456789012",
+                "869123456789020",
+                "869123456789038"
+            ],
+            imei: "869123456789012",
+            color: "Black",
+            ram: "6 GB",
+            storage: "256 GB",
+            price: 220,
+            stock: 3,
+            minStock: 1,
+            photo: "./images/note-17.jpg"
+        },
+        {
+            id: "demo-smartphone-002",
+            name: "Galaxy A17",
+            brand: "Samsung",
+            category: "Smartphone",
+            imeis: ["357841793571457",
+                "357197868531112",
+                "359878889321458"],
+            imei: "357841793571457",
+            color: "Gray",
+            ram: "6 GB",
+            storage: "128 GB",
+            price: 180,
+            stock: 5,
+            minStock: 1,
+            photo: "./images/samsung-a17.png"
+        },
+        {
+            id: "demo-accessory-001",
+            name: "Redmi Buds",
+            brand: "Xiaomi",
+            category: "Accessory",
+            imeis: [],
+            imei: "",
+            color: "White",
+            ram: "",
+            storage: "",
+            price: 35,
+            stock: 10,
+            minStock: 3,
+            photo: "./images/buds-8-pro.png"
+        }
+    ];
+
+    saveProducts();
 }
 
 // ----------------------------------
@@ -851,6 +917,7 @@ function initializeProductsPage() {
 
 document.addEventListener("DOMContentLoaded", () => {
     loadProducts();
+    loadDemoProducts();
 
     const currentPage = document.body.dataset.page;
 

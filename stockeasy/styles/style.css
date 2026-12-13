@@ -684,3 +684,119 @@ tbody tr:hover {
     color: #718096;
     margin-top: 5px;
 }
+
+
+/* ----------------------------------
+   LIGHT / DARK MODE
+---------------------------------- */
+
+:root {
+    color-scheme: light;
+}
+
+body[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #111827;
+    --text: #E5E7EB;
+    --white: #1F2937;
+    --muted: #AAB6C5;
+    --border: #374151;
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* General backgrounds and text */
+
+body[data-theme="dark"] h1,
+body[data-theme="dark"] .stat-card h2,
+body[data-theme="dark"] .section-heading h2,
+body[data-theme="dark"] .product-cell strong,
+body[data-theme="dark"] .form-group label {
+    color: #F3F4F6;
+}
+
+body[data-theme="dark"] .content-card,
+body[data-theme="dark"] .stat-card {
+    background: var(--white);
+    border-color: var(--border);
+}
+
+body[data-theme="dark"] .main-content {
+    background: var(--background);
+}
+
+/* Tables */
+
+body[data-theme="dark"] th {
+    background: #273449;
+    color: #D1D5DB;
+}
+
+body[data-theme="dark"] td {
+    border-color: var(--border);
+    color: var(--text);
+}
+
+body[data-theme="dark"] tbody tr:hover {
+    background: #293548;
+}
+
+/* Inputs and selects */
+
+body[data-theme="dark"] .form-group input,
+body[data-theme="dark"] .form-group select {
+    background: #111827;
+    color: #F3F4F6;
+    border-color: #4B5563;
+}
+
+body[data-theme="dark"] .form-group input::placeholder {
+    color: #9CA3AF;
+}
+
+body[data-theme="dark"] .image-preview-container {
+    background: #111827;
+    border-color: #4B5563;
+}
+
+/* Product images */
+
+body[data-theme="dark"] .product-thumb,
+body[data-theme="dark"] .product-thumb-placeholder {
+    background: #374151;
+}
+
+/* Secondary buttons */
+
+body[data-theme="dark"] .button-secondary {
+    background: #374151;
+    color: #F3F4F6;
+}
+
+body[data-theme="dark"] .button-secondary:hover {
+    background: #4B5563;
+}
+
+/* Theme toggle button */
+
+.theme-toggle {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    background: var(--white);
+    color: var(--text);
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+}
+
+body[data-theme="dark"] .theme-toggle {
+    background: #374151;
+    color: #F9FAFB;
+    border-color: #4B5563;
+}

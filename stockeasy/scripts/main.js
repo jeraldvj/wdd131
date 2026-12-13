@@ -929,3 +929,45 @@ document.addEventListener("DOMContentLoaded", () => {
         initializeProductsPage();
     }
 });
+
+
+// ----------------------------------
+// LIGHT / DARK MODE
+// ----------------------------------
+
+function initializeTheme() {
+    const themeButton = document.getElementById("theme-toggle");
+
+    if (!themeButton) return;
+
+    // Recover the saved theme.
+    const savedTheme = localStorage.getItem("stockEasyTheme") || "light";
+
+    applyTheme(savedTheme);
+
+    // Change theme when clicking the button.
+    themeButton.addEventListener("click", () => {
+        const currentTheme = document.body.dataset.theme || "light";
+
+        const newTheme = currentTheme === "dark" ? "light" : "dark";
+
+        applyTheme(newTheme);
+
+        localStorage.setItem("stockEasyTheme", newTheme);
+    });
+}
+
+function applyTheme(theme) {
+    document.body.dataset.theme = theme;
+
+    const themeButton = document.getElementById("theme-toggle");
+
+    if (themeButton) {
+        themeButton.textContent = theme === "dark"
+            ? "☀ Modo claro"
+            : "☾ Modo oscuro";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", initializeTheme);
+

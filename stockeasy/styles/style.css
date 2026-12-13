@@ -800,3 +800,21 @@ body[data-theme="dark"] .theme-toggle {
     color: #F9FAFB;
     border-color: #4B5563;
 }
+
+
+/* Keep sidebar text white in dark mode */
+
+body[data-theme="dark"] .sidebar .brand,
+body[data-theme="dark"] .sidebar .brand span,
+body[data-theme="dark"] .sidebar .navigation .nav-link,
+body[data-theme="dark"] .sidebar .navigation .nav-link span,
+body[data-theme="dark"] .sidebar .navigation .nav-link.active,
+body[data-theme="dark"] .sidebar .navigation .nav-link:hover {
+    color: #FFFFFF;
+}
+
+/* Keep sidebar footer readable */
+body[data-theme="dark"] .sidebar-footer,
+body[data-theme="dark"] .sidebar-footer small {
+    color: #CBD5E1;
+}
